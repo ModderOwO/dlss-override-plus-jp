@@ -2,6 +2,12 @@
 
 <img src="itg.png" alt="ITG" width="100">
 
+# [!WARNING]
+READMEについて
+
+本リポジトリのREADMEは、Fork元のREADMEを日本語に翻訳したものです。  
+そのため、Fork元からの変更や日本語化版独自の仕様・機能追加などにより、実際の内容と異なる場合があります。
+
 # DLSS Override+
 
 **ワンクリックで全てのゲームに DLSS 4 / マルチフレーム生成 / Transformer を有効化**
