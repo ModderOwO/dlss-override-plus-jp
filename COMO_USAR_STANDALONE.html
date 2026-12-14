@@ -158,11 +158,13 @@
     <div class="sub">
       <span data-pt>Destrava DLSS 4 / Multi-Frame Gen / Transformer em <b>qualquer</b> jogo • by ITG</span>
       <span data-en>Unlock DLSS 4 / Multi-Frame Gen / Transformer in <b>any</b> game • by ITG</span>
+      <span data-ja>DLSS 4 / マルチフレーム生成 / Transformer を任意のゲームで有効化します • ITG 提供</span>
     </div>
   </div>
   <div class="lang-switcher">
     <button class="lang-btn active" data-set-lang="pt" onclick="setLang('pt')">🇧🇷 PT</button>
     <button class="lang-btn" data-set-lang="en" onclick="setLang('en')">🇺🇸 EN</button>
+    <button class="lang-btn" data-set-lang="ja" onclick="setLang('ja')">🇯🇵 JP</button>
   </div>
   <a href="#donate" class="support-link" data-pt>☕ Apoiar</a>
   <a href="#donate" class="support-link" data-en>☕ Support</a>
@@ -173,9 +175,12 @@
   1. Abre o app → 2. Clica <b>Processar Arquivo</b> → 3. Clica <b>Reiniciar Serviços NVIDIA</b>. Pronto, todos os jogos com DLSS estão destravados.</span>
   <span data-en><strong>TL;DR (3 steps):</strong><br>
   1. Open the app → 2. Click <b>Process File</b> → 3. Click <b>Restart NVIDIA Services</b>. Done — all your DLSS games are unlocked.</span>
+  <span data-ja><strong>TL;DR（3ステップ）:</strong><br>
+  1. アプリを開く → 2. 「ファイルを処理」をクリック → 3. 「NVIDIA サービスを再起動」をクリック。これで DLSS がすべてのゲームで有効になります。</span>
   <div style="margin-top:10px;">
     <span data-pt>🔴 <b>Joga Star Citizen?</b> Tem 1 passo extra obrigatório (Smooth Motion) — <a href="#smooth-motion" style="color:#ff9a9a;">veja o Passo 8</a>, senão o maior ganho de FPS não funciona.</span>
     <span data-en>🔴 <b>Playing Star Citizen?</b> There's 1 extra required step (Smooth Motion) — <a href="#smooth-motion" style="color:#ff9a9a;">see Step 8</a>, or the biggest FPS gain won't work.</span>
+    <span data-ja>🔴 <b>Star Citizen をプレイしますか？</b> 重要な追加ステップがあります（Smooth Motion）。<a href="#smooth-motion" style="color:#ff9a9a;">手順8</a> を確認してください。これを行わないと最大の FPS 向上が得られません。</span>
   </div>
 </div>
 
@@ -636,8 +641,40 @@ function copyFeedback(btn) {
 (function() {
   try {
     const saved = localStorage.getItem('dlss_override_lang');
-    if (saved === 'en' || saved === 'pt') setLang(saved);
+    if (saved === 'en' || saved === 'pt' || saved === 'ja') setLang(saved);
   } catch(e) {}
+})();
+</script>
+<script>
+// Japanese translation helper (adds data-ja entries for common data-en text)
+;(function(){
+  const ja = {
+    'Unlock DLSS 4 / Multi-Frame Gen / Transformer in <b>any</b> game • by ITG': 'DLSS 4 / マルチフレーム生成 / Transformer を任意のゲームで有効化します • ITG 提供',
+    '<strong>TL;DR (3 steps):</strong><br>\n  1. Open the app → 2. Click <b>Process File</b> → 3. Click <b>Restart NVIDIA Services</b>. Done — all your DLSS games are unlocked.': '<strong>TL;DR（3ステップ）:</strong><br>\n  1. アプリを開く → 2. 「ファイルを処理」をクリック → 3. 「NVIDIA サービスを再起動」をクリック。これで DLSS がすべてのゲームで有効になります。',
+    'What does this app do?': 'このアプリは何をしますか？',
+    'Playing Star Citizen?': 'Star Citizen をプレイしますか？',
+    'Is it safe? Could it ban my account?': '安全ですか？アカウント停止の可能性は？',
+    'Troubleshooting': 'トラブルシューティング',
+    'FAQ': 'よくある質問',
+    'Process File': 'ファイルを処理',
+    'Restart NVIDIA Services': 'NVIDIA サービスを再起動',
+  };
+
+  function apply(){
+    document.querySelectorAll('[data-en]').forEach(el=>{
+      const key = el.innerHTML.trim();
+      if (ja[key] && !el.parentElement.querySelector('[data-ja]')){
+        const node = document.createElement('span');
+        node.setAttribute('data-ja', '');
+        node.innerHTML = ja[key];
+        el.parentElement.insertBefore(node, el.nextSibling);
+      }
+    });
+  }
+
+  if (document.body.getAttribute('data-lang') === 'ja') apply();
+  const orig = window.setLang;
+  window.setLang = function(lang){ orig(lang); if (lang==='ja') apply(); };
 })();
 </script>
 </body>

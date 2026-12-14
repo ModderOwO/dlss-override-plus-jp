@@ -14,11 +14,13 @@
     line-height: 1.55;
   }
   /* i18n visibility */
-  body[data-lang="pt"] [data-en], body[data-lang="en"] [data-pt] { display: none; }
-  body[data-lang="pt"] [data-pt], body[data-lang="en"] [data-en] { display: inline; }
+  body[data-lang="pt"] [data-en], body[data-lang="pt"] [data-ja],
+  body[data-lang="en"] [data-pt], body[data-lang="en"] [data-ja],
+  body[data-lang="ja"] [data-pt], body[data-lang="ja"] [data-en] { display: none; }
+  body[data-lang="pt"] [data-pt], body[data-lang="en"] [data-en], body[data-lang="ja"] [data-ja] { display: inline; }
   /* block elements need block display */
-  body[data-lang="pt"] [data-pt-block], body[data-lang="en"] [data-en-block] { display: block; }
-  body[data-lang="pt"] [data-en-block], body[data-lang="en"] [data-pt-block] { display: none; }
+  body[data-lang="pt"] [data-pt-block], body[data-lang="en"] [data-en-block], body[data-lang="ja"] [data-ja-block] { display: block; }
+  body[data-lang="pt"] [data-en-block], body[data-lang="en"] [data-pt-block], body[data-lang="ja"] [data-pt-block], body[data-lang="ja"] [data-en-block] { display: none; }
 
   .container { max-width: 820px; margin: 0 auto; padding: 32px 24px 80px; }
   header {
@@ -158,11 +160,13 @@
     <div class="sub">
       <span data-pt>Destrava DLSS 4 / Multi-Frame Gen / Transformer em <b>qualquer</b> jogo • by ITG</span>
       <span data-en>Unlock DLSS 4 / Multi-Frame Gen / Transformer in <b>any</b> game • by ITG</span>
+      <span data-ja>DLSS 4 / マルチフレーム生成 / Transformer を<b>任意の</b>ゲームで有効化します • ITG 提供</span>
     </div>
   </div>
   <div class="lang-switcher">
     <button class="lang-btn active" data-set-lang="pt" onclick="setLang('pt')">🇧🇷 PT</button>
     <button class="lang-btn" data-set-lang="en" onclick="setLang('en')">🇺🇸 EN</button>
+    <button class="lang-btn" data-set-lang="ja" onclick="setLang('ja')">🇯🇵 JP</button>
   </div>
   <a href="#donate" class="support-link" data-pt>☕ Apoiar</a>
   <a href="#donate" class="support-link" data-en>☕ Support</a>
@@ -173,42 +177,59 @@
   1. Abre o app → 2. Clica <b>Processar Arquivo</b> → 3. Clica <b>Reiniciar Serviços NVIDIA</b>. Pronto, todos os jogos com DLSS estão destravados.</span>
   <span data-en><strong>TL;DR (3 steps):</strong><br>
   1. Open the app → 2. Click <b>Process File</b> → 3. Click <b>Restart NVIDIA Services</b>. Done — all your DLSS games are unlocked.</span>
-  <div style="margin-top:10px;">
+  <span data-ja><strong>TL;DR（3ステップ）:</strong><br>
+  1. アプリを開く → 2. 「ファイルを処理」をクリック → 3. 「NVIDIA サービスを再起動」をクリック。これで DLSS がすべてのゲームで有効になります。</span>
+    <div style="margin-top:10px;">
     <span data-pt>🔴 <b>Joga Star Citizen?</b> Tem 1 passo extra obrigatório (Smooth Motion) — <a href="#smooth-motion" style="color:#ff9a9a;">veja o Passo 8</a>, senão o maior ganho de FPS não funciona.</span>
     <span data-en>🔴 <b>Playing Star Citizen?</b> There's 1 extra required step (Smooth Motion) — <a href="#smooth-motion" style="color:#ff9a9a;">see Step 8</a>, or the biggest FPS gain won't work.</span>
+    <span data-ja>🔴 <b>Star Citizen をプレイしますか？</b> 重要な追加ステップがあります（Smooth Motion）。<a href="#smooth-motion" style="color:#ff9a9a;">手順8</a> を確認してください。これを行わないと最大の FPS 向上が得られません。</span>
   </div>
 </div>
 
 <h2 data-pt>O que esse app faz?</h2>
 <h2 data-en>What does this app do?</h2>
+<h2 data-ja>このアプリは何をしますか？</h2>
 
 <p>
   <span data-pt>A NVIDIA App tem um menu chamado <b>DLSS Override</b> (Frame Generation, Ray Reconstruction, Super Resolution) — mas a maioria dos jogos vem com esses toggles <b>desativados</b> pela NVIDIA. Esse programa edita o arquivo de configuração da NVIDIA App e <b>liga essas opções em todos os jogos da sua biblioteca de uma vez</b>.</span>
   <span data-en>NVIDIA App has a <b>DLSS Override</b> menu (Frame Generation, Ray Reconstruction, Super Resolution) — but most games come with those toggles <b>disabled</b> by NVIDIA. This program edits NVIDIA App's config file and <b>enables those options in every game in your library at once</b>.</span>
+  <span data-ja>NVIDIA App の <b>DLSS Override</b> メニュー（Frame Generation、Ray Reconstruction、Super Resolution）はありますが、ほとんどのゲームでこれらのトグルが NVIDIA により<b>無効化</b>されています。本プログラムは NVIDIA App の設定ファイルを編集し、ライブラリ内のすべてのゲームでそれらのオプションを一括で有効化します。</span>
 </p>
 <ul>
   <li data-pt><b>Funciona em qualquer PC com Windows 10/11 + GPU RTX 20/30/40/50.</b></li>
   <li data-en><b>Works on any Windows 10/11 PC with an RTX 20/30/40/50 GPU.</b></li>
+  <li data-ja><b>Windows 10/11 + RTX 20/30/40/50 搭載 PC で動作します。</b></li>
   <li data-pt>Não precisa instalar nada além do .exe. Não toca nos arquivos dos jogos.</li>
   <li data-en>No install needed beyond the .exe. Doesn't touch game files.</li>
+  <li data-ja>実行ファイル以外のインストールは不要です。ゲームファイルには触れません。</li>
   <li data-pt>Cria backup automático antes de mexer em qualquer coisa.</li>
   <li data-en>Creates an automatic backup before touching anything.</li>
+  <li data-ja>何かを変更する前に自動でバックアップを作成します。</li>
   <li data-pt>Suporte bilíngue: clica nas bandeiras 🇧🇷/🇺🇸 no topo do app.</li>
   <li data-en>Bilingual: click the 🇧🇷/🇺🇸 flags at the top of the app.</li>
+  <li data-ja>多言語対応: アプリ上部の 🇧🇷 / 🇺🇸 旗をクリックしてください。</li>
 </ul>
 
 <h2 data-pt>Passo a passo (a parte que importa)</h2>
 <h2 data-en>Step by step (the part that matters)</h2>
+<h2 data-ja>手順（重要な部分）</h2>
 
 <p style="color:#888; font-size:13px; margin-top:-6px;">
   <span data-pt>Os números abaixo são os passos do <b>tutorial</b> — não os números dos botões. Os 3 botões grandes na tela têm etiquetas <b>1</b> / <b>2</b> / <b>3</b>.</span>
   <span data-en>The numbers below are <b>tutorial</b> steps — not the button numbers. The 3 big on-screen buttons are labeled <b>1</b> / <b>2</b> / <b>3</b>.</span>
+  <span data-ja>以下の数字は<b>チュートリアル</b>の手順を示します。画面上の大きな 3 つのボタンは <b>1</b> / <b>2</b> / <b>3</b> と表示されています。</span>
 </p>
 
 <div class="warning">
   <span data-pt><b>🎮 Joga Star Citizen? Faça ISTO antes do Passo 1.</b><br>
   Como o Star Citizen <b>não é oficialmente suportado</b>, o NVIDIA App geralmente <b>não detecta</b> ele sozinho — então você precisa adicionar o jogo manualmente, senão o programa <b>não acha o SC</b> pra liberar o DLSS.<br><br>
   <b>Como adicionar:</b> NVIDIA App → <b>Graphics</b> → <b>Program Settings</b> → menu <b>⋮</b> (três pontos) → <b>Add a program</b> → navegue até <code>...\StarCitizen\LIVE\Bin64\StarCitizen.exe</code> (ou <code>PTU</code> / <code>HOTFIX</code>, conforme o que você joga) e adicione o <b>.exe</b> — <b>NÃO o launcher</b>.</span>
+  <span data-en><b>🎮 Playing Star Citizen? Do THIS before Step 1.</b><br>
+  Because Star Citizen <b>isn't officially supported</b>, the NVIDIA App usually <b>won't auto-detect</b> it — so you must add the game manually, or this program <b>won't find SC</b> to unlock DLSS.<br><br>
+  <b>How to add it:</b> NVIDIA App → <b>Graphics</b> → <b>Program Settings</b> → <b>⋮</b> menu (three dots) → <b>Add a program</b> → browse to <code>...\StarCitizen\LIVE\Bin64\StarCitizen.exe</code> (or <code>PTU</code> / <code>HOTFIX</code>, whichever you play) and add the <b>.exe</b> — <b>NOT the launcher</b>.</span>
+  <span data-ja><b>🎮 Star Citizen をプレイしますか？ステップ1 の前にこれを行ってください。</b><br>
+  Star Citizen は公式サポート外のため、NVIDIA App が自動で検出しないことが多いです。事前に手動でゲームを追加しないと、本ツールは SC を見つけられず DLSS を解除できません。<br><br>
+  <b>追加方法:</b> NVIDIA App → <b>Graphics</b> → <b>Program Settings</b> → <b>⋮</b> メニュー（3点）→ <b>Add a program</b> → <code>...\StarCitizen\LIVE\Bin64\StarCitizen.exe</code>（PTU/HOTFIX など、実行しているもの）を選択し、.exe を追加してください。<b>ランチャーではありません</b>。</span>
   <span data-en><b>🎮 Playing Star Citizen? Do THIS before Step 1.</b><br>
   Because Star Citizen <b>isn't officially supported</b>, the NVIDIA App usually <b>won't auto-detect</b> it — so you must add the game manually, or this program <b>won't find SC</b> to unlock DLSS.<br><br>
   <b>How to add it:</b> NVIDIA App → <b>Graphics</b> → <b>Program Settings</b> → <b>⋮</b> menu (three dots) → <b>Add a program</b> → browse to <code>...\StarCitizen\LIVE\Bin64\StarCitizen.exe</code> (or <code>PTU</code> / <code>HOTFIX</code>, whichever you play) and add the <b>.exe</b> — <b>NOT the launcher</b>.</span>
@@ -636,8 +657,49 @@ function copyFeedback(btn) {
 (function() {
   try {
     const saved = localStorage.getItem('dlss_override_lang');
-    if (saved === 'en' || saved === 'pt') setLang(saved);
+    if (saved === 'en' || saved === 'pt' || saved === 'ja') setLang(saved);
   } catch(e) {}
+})();
+</script>
+<script>
+// Japanese translation map for data-en entries. Adds data-ja entries dynamically.
+;(function(){
+  const ja = {
+    'Unlock DLSS 4 / Multi-Frame Gen / Transformer in <b>any</b> game • by ITG': 'DLSS 4 / マルチフレーム生成 / Transformer を任意のゲームで有効化します • ITG 提供',
+    '<strong>TL;DR (3 steps):</strong><br>\n  1. Open the app → 2. Click <b>Process File</b> → 3. Click <b>Restart NVIDIA Services</b>. Done — all your DLSS games are unlocked.': '<strong>TL;DR（3ステップ）:</strong><br>\n  1. アプリを開く → 2. 「ファイルを処理」をクリック → 3. 「NVIDIA サービスを再起動」をクリック。これで DLSS がすべてのゲームで有効になります。',
+    'What does this app do?': 'このアプリは何をしますか？',
+    'Open the app → 2. Click <b>Process File</b> → 3. Click <b>Restart NVIDIA Services</b>. Done — all your DLSS games are unlocked.': 'アプリを開く → 「ファイルを処理」をクリック → 「NVIDIA サービスを再起動」をクリック。これで DLSS がすべてのゲームで有効になります。',
+    'Is it safe? Could it ban my account?': '安全ですか？アカウント停止の可能性は？',
+    'Is it safe? Will I get banned?': '安全ですか？バンされますか？',
+    'Troubleshooting': 'トラブルシューティング',
+    'Donate': '寄付',
+    'FAQ': 'よくある質問',
+    'Process File': 'ファイルを処理',
+    'Restart NVIDIA Services': 'NVIDIA サービスを再起動',
+    'Smooth Motion': 'Smooth Motion（スムースモーション）',
+    'Playing Star Citizen?': 'Star Citizen をプレイしますか？',
+  };
+
+  function applyTranslations(){
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const key = el.innerHTML.trim();
+      if (ja[key]){
+        // only add if not present
+        if (!el.parentElement.querySelector('[data-ja]')){
+          const spa = document.createElement(el.tagName.toLowerCase()==='span'?'span':'span');
+          spa.setAttribute('data-ja','');
+          spa.innerHTML = ja[key];
+          el.parentElement.insertBefore(spa, el.nextSibling);
+        }
+      }
+    });
+  }
+
+  // apply immediately if page language is ja
+  if (document.body.getAttribute('data-lang') === 'ja') applyTranslations();
+  // also hook into setLang by patching it
+  const origSet = window.setLang;
+  window.setLang = function(lang){ origSet(lang); if (lang==='ja') applyTranslations(); };
 })();
 </script>
 </body>

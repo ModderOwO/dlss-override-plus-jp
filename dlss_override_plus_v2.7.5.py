@@ -183,6 +183,7 @@ LANG = {
         # --- Tooltips (linguagem simples, sem jargão) ---
         "tip_pt_btn": "Mudar idioma do programa para Português",
         "tip_en_btn": "Switch program language to English",
+        "tip_ja_btn": "Mudar idioma do programa para Japonês",
         "tip_path": "Caminho do arquivo que será editado. Por padrão aponta para o arquivo correto da NVIDIA App. Só altere se você sabe o que está fazendo.",
         "tip_browse": "Abre uma janela para escolher outro arquivo manualmente. Normalmente não é necessário.",
         "tip_FG": "Libera a opção 'Frame Generation' nas configurações DLSS da NVIDIA App. Frame Gen cria quadros extras com IA para aumentar o FPS. Requer GPU RTX 40 ou 50.",
@@ -333,6 +334,7 @@ LANG = {
         # --- Tooltips (plain language, no jargon) ---
         "tip_pt_btn": "Switch program language to Portuguese",
         "tip_en_btn": "Switch program language to English",
+        "tip_ja_btn": "Switch program language to Japanese",
         "tip_path": "Path of the file that will be edited. Defaults to NVIDIA App's correct location. Only change this if you know what you're doing.",
         "tip_browse": "Open a window to manually pick a different file. Usually not needed.",
         "tip_FG": "Unlocks the 'Frame Generation' option in NVIDIA App's DLSS settings. Frame Gen creates extra frames with AI to boost FPS. Requires RTX 40 or 50 GPU.",
@@ -438,6 +440,157 @@ LANG = {
         "log_starting_process": "Starting file processing...",
         "log_revert_cancelled": "Revert cancelled by user",
         "log_starting_revert": "Starting revert operation...",
+    },
+    "JA": {
+        "window_title": "DLSS Override Editor v{v} (MFG対応)",
+        "browse": "参照",
+        "status_writable": "ファイルの状態: 書き込み可能（NVIDIA App が更新できます）",
+        "status_readonly": "ファイルの状態: 読み取り専用（NVIDIA App の更新から保護）",
+        "status_not_found": "ファイルが見つかりません",
+        "keys_group": "適用するキー (ApplicationStorage.json)",
+        "extra_group": "追加オプション",
+        "step_strip": "使い方:  1. ファイルを処理 → 2. NVIDIA サービスを再起動 → 3. Smooth Motion (SC, Star Citizen向け)",
+        "keys_header": "適用するキー  (上級者向け — ほとんど触る必要はありません)",
+        "tip_keys_header": "任意: 強制する DLSS 機能を選択できます。展開してください。",
+        "extra_header": "追加オプション  (上級者向け)",
+        "tip_extra_header": "任意: Streamline SDK、fingerprint.db、読み取り専用、DLSS インジケーター。展開してください。",
+        "sl_label": "Streamline SDK のバージョン（DLSS ランタイム）を更新:",
+        "sl_scan": "ファイルから最大値をスキャン",
+        "sl_help": "<i>不明な場合はそのままにしてください。「ファイルから最大値をスキャン」は、JSON 内にある最高バージョンを読み取ります。</i>",
+        "patch_fp": "fingerprint.db も更新する（cloud-seed テンプレート）",
+        "set_ro": "変更後にファイルを読み取り専用にする",
+        "dlss_indicator": "DLSS の画面上インジケーターを有効化（NGXCore、管理者権限必要）",
+        "preview": "プレビュー",
+        "process": "1.  ファイルを処理",
+        "revert": "バックアップから復元",
+        "make_ro": "読み取り専用にする",
+        "make_rw": "書き込み可能にする",
+        "restart_svc": "2.  NVIDIA サービスを再起動",
+        "npi_btn": "ドライバー側のオーバーライド（NPI）",
+        "clear_log": "ログを消去",
+        "donate_title": "☕ 気に入っていただけましたか？ 支援する",
+        "donate_subtitle": "プロジェクトを継続できます",
+        "donate_pix": "PIX キーをコピー",
+        "donate_bep20": "暗号アドレスをコピー",
+        "donate_paypal": "PayPal で寄付",
+        "copied": "✓ コピーしました！",
+        "log_init": "DLSS Override Editor v{v} を開始しました",
+        "log_target": "対象ファイル: {p}",
+        "log_nvapp": "NVIDIA App のバージョン: {v}",
+        "log_gpu": "GPU 世代: {g}",
+        "log_note_untested": "注: v{v}.x で動作確認済みですが、適用前にプレビューでキーを確認してください。",
+        "log_note_mfg": "注: MFG 3x/4x/5x/6x には RTX 50 系が必要です。JSON のフラグは設定されますが、{g} では実行時に 2x DLSS-FG に制限されます。",
+        "log_sl_detected": "検出された Streamline SDK のバージョン: {v}",
+        "lang_switch_log": "言語を日本語に切り替えました",
+        # --- Tooltips (plain language, no jargon) ---
+        "tip_pt_btn": "プログラムの表示言語をポルトガル語に切り替えます",
+        "tip_en_btn": "プログラムの表示言語を英語に切り替えます",
+        "tip_ja_btn": "プログラムの表示言語を日本語に切り替えます",
+        "tip_path": "編集対象のファイルパスです。既定では NVIDIA App の正しい場所が設定されています。何をしているか分かっている場合のみ変更してください。",
+        "tip_browse": "別のファイルを手動で選択するためのウィンドウを開きます。通常は不要です。",
+        "tip_FG": "NVIDIA App の DLSS 設定で「Frame Generation」を有効にします。Frame Generation は AI で追加フレームを生成し、FPS を向上させます。RTX 40 / 50 系 GPU が必要です。",
+        "tip_RR": "「Ray Reconstruction（RR）」を有効にします。AI によるノイズ低減で、レイトレーシングの品質を向上させます。任意の RTX カードで動作します。",
+        "tip_SR": "「Super Resolution（従来の DLSS）」を有効にします。ゲームを低解像度で描画し、AI でフル解像度へ再構成するため、品質を維持しつつ FPS を向上させます。",
+        "tip_RR_M": "Ray Reconstruction で使用する AI モデルを変更できます。新しい Transformer モデルは、従来の CNN より優れています。",
+        "tip_SR_M": "DLSS Super Resolution で使用する AI モデルを変更できます。Preset K（Transformer 2nd-gen）は 2026 年時点で最良です。",
+        "tip_NoOPS": "NVIDIA 公式データベースにないゲームでも、DLSS オーバーライドが動作するようにします。ON のままにしてください。これは「未対応ゲーム」を解放するための重要な設定です。",
+        "tip_MFG": "「Multi-Frame Generation」を有効にします。複数の追加フレーム（3x / 4x / 6x）を生成します。RTX 50 系の主要機能です。RTX 40 系では 2x までに制限されます。",
+        "tip_OPS": "NVIDIA App に対して、すべてのゲームが公式プロファイルを持つかのように偽装します。自動で元に戻すこともできます。特定のゲームでトグルがロックされている場合を除き、オフのままにしてください。",
+        "tip_sl_cb": "各ゲームに固定されている DLSS ライブラリのバージョンを更新します。新しいバージョンではより多くの機能が有効になります。リスク: NVIDIA App にそのバージョンがインストールされていない場合、DLSS が壊れることがあります。迷ったら無効のままにしてください。",
+        "tip_sl_edit": "ファイル内に存在する最高の DLSS ランタイム（Streamline SDK）バージョンを表示します。自動検出されます。代表的なバージョン: 2.7.x = DLSS 4、2.10.0 以降 = DLSS 4.5（Preset L/M）、2.11.x = Dynamic MFG + MFG 6X。NVIDIA App はゲームごとにバージョンを固定します。ここで上げても、既にインストール済みの DLL から読み込むだけで、新しいバージョンをダウンロードするわけではありません。2026 年5月時点で最新は 2.11.1 です。",
+        "tip_sl_scan": "ファイルを読み取り、すでに存在する最高の DLSS バージョンを入力欄に埋めます。常に安全に使える値です。",
+        "tip_patch_fp": "NVIDIA の 2 つ目のファイルを編集し、新しく検出されたゲームが起動するときの挙動を制御します。これがないと、今後追加したゲームで DLSS が再びロックされることがあります。ON のままにしてください。",
+        "tip_readonly_cb": "処理後にファイルを読み取り専用にし、NVIDIA App が変更内容を元に戻せないようにします。重要: 後で新しいゲームを追加する場合は、まずこの設定をオフにする必要があります（「書き込み可能にする」ボタンを使用）。",
+        "tip_dlss_indicator": "DLSS が有効なゲーム画面に小さな緑色の文字を表示し、動作中であることを示します。ON にするには「ファイルを処理」を選択して実行してください。OFF にするには、同じく「ファイルを処理」で無効化してください。管理者としてプログラムを起動する必要があります（.exe を右クリック → 「管理者として実行」）。",
+        "tip_preview": "ログに「変更される内容」を表示し、実際には保存しません。100% 安全です。処理前に内容を確認したい場合に使ってください。",
+        "tip_process": "メインボタンです。選択した変更内容を NVIDIA のファイルに適用します。まず自動バックアップを作成します。実行後は「NVIDIA サービスを再起動」を使って、NVIDIA App が変更内容を読み込むようにしてください。",
+        "tip_revert": "このアプリが行った内容をすべて元に戻します。自動バックアップから復元します。何か問題があった場合や、元の状態に戻したい場合に使用してください。",
+        "tip_make_ro": "NVIDIA のファイルを読み取り専用にし、NVIDIA App が変更内容を元に戻せないようにします。",
+        "tip_make_rw": "NVIDIA のファイルのロックを解除します。新しいゲームをインストールする予定がある場合に使用してください（NVIDIA App がファイルを書き込んでゲームを検出する必要があります）。その後「ファイルを処理」を再実行してください。",
+        "tip_restart_svc": "PC を再起動せずに NVIDIA サービスを再起動し、変更内容を反映します。画面が 1～2 秒点滅することがあります。UAC の確認が表示されるので、「はい」をクリックしてください。",
+        "tip_npi_btn": "nvidiaProfileInspector についての情報を表示する画面を開きます。これは別途の高度なツールで、MFG の倍率（3x / 4x / 6x）や DLSS 4 の Preset K のような細かな設定を強制できます。このボタンは情報表示のみです。",
+        "tip_clear_log": "下の黒いエリアにあるメッセージ履歴を消去します。前回の実行内容を混ぜずに、新しく始めたいときに便利です。",
+        "tip_tutorial": "完全なチュートリアル（HTML）をブラウザーで開きます。ガイドはプログラム内に埋め込まれているため、外部ファイルは不要です。",
+        "tutorial_btn": "📖 チュートリアル",
+        "log_tutorial_opened": "チュートリアルをブラウザーで開きました",
+        "dlg_tutorial_missing": "チュートリアルがプログラム内に見つかりませんでした。",
+        # RTSS auto-config (Smooth Motion fix for Star Citizen)
+        "rtss_btn": "3.  🎮 Smooth Motion (SC)",
+        "tip_rtss_btn": "RTSS（RivaTuner）を開き、Star Citizen の Smooth Motion 修正を設定するための 2 ステップのガイドを表示します。操作は RTSS の UI 上で行い、アプリは案内するだけです。RTSS が別途インストールされている必要があります。",
+        "rtss_dlg_title": "Smooth Motion を設定（Star Citizen）",
+        "rtss_dlg_confirm": "アプリが RTSS を開き、Smooth Motion 修正を設定するための 2 ステップの簡単なガイドを表示します（Star Citizen での黒画面対策）。\n\n操作は RTSS の UI 上で行います。アプリは案内するだけです。続けますか？",
+        "rtss_not_found_msg": "RTSS（RivaTuner Statistics Server）がインストールされていません。\n\n無料でダウンロードできます:\nhttps://www.guru3d.com/download/rtss-rivatuner-statistics-server-download/\n\n今すぐリンクを開きますか？",
+        "log_rtss_starting": "RTSS を開いて設定ガイドを表示します...",
+        "log_rtss_install_found": "RTSS が見つかりました: {p}",
+        "log_rtss_no_install": "RTSS はインストールされていません",
+        "log_rtss_done": "ガイドを表示しました — RTSS ウィンドウ内の手順に従ってください",
+        # Visual guide dialog
+        "rtss_guide_dlg_title": "設定ガイド — Star Citizen 向け RTSS",
+        "rtss_guide_intro": "RTSS を開きました。以下の 2 ステップに従ってください。操作は RTSS の UI 上で行います。アプリがシステムを変更することはないため、ウイルス対策ソフトに警告されることはありません。",
+        "rtss_guide_step1_title": "ステップ 1 — StarCitizen.exe を追加する（まだ一覧にない場合）",
+        "rtss_guide_step1_body": "RTSS ウィンドウの左側の一覧（<i>Application profile properties</i>）で、<b>StarCitizen.exe</b> を探してください:<br><br>• <b>すでに一覧にある場合</b> → ステップ 2 に進んでください。<br>• <b>一覧にない場合</b> → <b style='color:#4CAF50'>Add</b> ボタン（左下、緑）をクリック → Star Citizen のフォルダー（通常は <code>...\\StarCitizen\\LIVE\\Bin64\\</code>）を開く → <b>StarCitizen.exe</b> を選択 → <b>Open</b> をクリックしてください。<br><br><b>オプション:</b> メインウィンドウの左上で、<b>Start with Windows ON</b> を有効にすると、RTSS を PC 起動時に自動で開始できます（RTSS 自体が対応します — AV に検知されることはありません）。",
+        "rtss_guide_step2_title": "ステップ 2 — Microsoft Detours API hooking を有効にする",
+        "rtss_guide_step2_body": "左側の一覧で <b>StarCitizen.exe</b> を選択した状態にします（青くハイライト）:<br><br>1. 青い <b>Setup</b> ボタンをクリックします（一覧の右下）<br>2. 開いたウィンドウで、<b>Injection properties</b> セクションまでスクロールします<br>3. ✅ <b>Use Microsoft Detours API hooking</b> のチェックボックスをオンにします<br>4. <b>OK</b> をクリックして保存します",
+        "rtss_guide_done_title": "✅ 完了です！",
+        "rtss_guide_done_body": "Star Citizen の Smooth Motion は、黒画面なしで動作するようになります。RTSS ウィンドウは閉じても構いません。システムトレイ（時計の近くのアイコン）でバックグラウンド実行され続けます。",
+        "rtss_guide_close_btn": "了解しました、閉じる",
+        "rtss_guide_download_link": "💡 RTSS をインストールまたは更新したい場合は、こちらから無料で入手できます: <a href=\"{url}\" style=\"color:#4dabff\">Guru3D</a>",
+        "tip_donate_pix": "PIX キー（Brazil）をコピーして、銀行アプリに貼り付けられるようにします。支援はプロジェクト継続に役立ちます。",
+        "tip_donate_bep20": "BSC/BEP20 のウォレットアドレス（暗号資産）をコピーします。Binance Smart Chain 上の USDT、USDC、BTCB、BUSD を受け付けます。ネイティブの Bitcoin は送らないでください。",
+        "tip_donate_paypal": "PayPal でカードまたは PayPal アカウントから寄付できるよう、ブラウザーで PayPal を開きます。PayPal アカウントがなくてもカードで支払えます。",
+        # Checkbox labels
+        "key_FG_label": "FG — Frame Generation（AI による追加フレーム生成）",
+        "key_RR_label": "RR — Ray Reconstruction（レイトレーシング向け AI ノイズ低減）",
+        "key_SR_label": "SR — Super Resolution（従来型 DLSS — より高FPS）",
+        "key_RR_M_label": "RR-M — Ray Reconstruction モデル（Transformer を選択）",
+        "key_SR_M_label": "SR-M — Super Resolution モデル（Preset K / Transformer）",
+        "key_NoOPS_label": "NoOPS — クラウドプロファイルがないゲームでも有効化（必須）",
+        "key_MFG_label": "MFG — Multi-Frame Gen（3x/4x/6x — DLSS 4 / RTX 50）",
+        "key_OPS_label": "OPS — [強制] OPS 対応を有効化（元に戻せることがあります）",
+        # --- Dialog titles and messages ---
+        "dlg_error_title": "エラー",
+        "dlg_error_file_not_found": "ファイルが見つかりません:\n{p}",
+        "dlg_error_read_json": "JSON の読み取りに失敗しました:\n{e}",
+        "dlg_browse_title": "ApplicationStorage.json ファイルを選択",
+        "dlg_restart_title": "NVIDIA サービスを再起動",
+        "dlg_restart_msg": "これにより NVIDIA のディスプレイおよびコンテナー サービスが再起動します。\n一時的に画面が点滅することがあります。\n\n続けますか？",
+        "dlg_nothing_title": "何も選択されていません",
+        "dlg_nothing_msg": "少なくとも 1 つのキーを選択するか、Streamline SDK のバージョン更新を有効にしてください。",
+        "dlg_process_title": "処理の確認",
+        "dlg_process_msg": "{n} 件のキーを {sl}適用します:\n\n{p}\n\n🎮 Star Citizen: すでに StarCitizen.exe を NVIDIA App に追加済みであることを確認してください（チュートリアル 📖 を参照）。そうでないと、ここで解除対象として表示されません。\n\n続けますか？",
+        "post_process_banner": "✅ このファイルの DLSS OVERRIDE を更新しました。\n⚠️ SMOOTH MOTION と POWER MANAGEMENT は NVIDIA App（ドライバー）の設定で、こちらのファイルには含まれません。手動で確認・設定してください。未設定の場合は、チュートリアルの手順に従ってください（📖 ボタン）。",
+        "dlg_process_sl_extra": "Streamline SDK のバージョン更新を追加して ",
+        "dlg_revert_title": "復元の確認",
+        "dlg_revert_msg": "バックアップから元のファイルを復元しますか？\n\n{p}",
+        # Close dialog: Smooth Motion reminder + heartfelt support
+        "close_title": "閉じる前に 💙",
+        "reminder_msg": "すでに Smooth Motion を有効にしましたか？\n\nStar Citizen で FPS を向上させるには、2 つの設定が必要です: (1) NVIDIA App で Smooth Motion = On にする、(2) 🎮 Smooth Motion (SC) ボタンで RTSS の修正を適用することです。これがないと、Smooth Motion は動作せず（黒画面になり）、ゲームでの最大の FPS 向上が得られません。",
+        "reminder_img_caption": "このような表示になります: NVIDIA App → Graphics → Star Citizen → Smooth Motion = On",
+        "reminder_open_guide": "Smooth Motion のガイド（RTSS）を開く",
+        "support_msg": "このプログラムは一人で、空き時間を使って作成しています。動作を安定させるために多くの開発とテストを重ねており、今後も無料で提供します。\n\nFPS 向上やゲーム体験の改善に役立ったなら、プロジェクトを続けるための支援をご検討ください。💙（動画チュートリアルも近日公開予定です）\n\n無理のない範囲で構いません。心からの支援は大きな助けになります。もし難しければ、それでも大丈夫です。楽しんでください！🎮",
+        "support_paypal": "❤️ 支援する（PayPal）",
+        "support_pix": "❤️ 支援する（PIX）",
+        "pix_copied_title": "PIX キーをコピーしました 💙",
+        "pix_copied_msg": "PIX キーをコピーしました。銀行アプリの PIX 送金画面に貼り付けてください:\n\n{k}\n\nご支援ありがとうございます！💙",
+        "close_btn": "閉じる",
+        # NPI Info dialog
+        "npi_title": "ドライバー側のオーバーライド（nvidiaProfileInspector）",
+        "npi_intro": "ApplicationStorage.json は、NVIDIA App の UI に表示される DLSS トグルを決定します。\n実行時にドライバーが反映する値を強制するには（特に MFG の倍率や DLSS Preset K/J）、\nnvidiaProfileInspector でこれらの ID を使用してください。\nJSON の変更とドライバー側の ID は別々のレイヤーです。完全な制御を行うには、両方を合わせる必要があります。",
+        "npi_col_id": "設定 ID",
+        "npi_col_name": "名前",
+        "npi_col_values": "値",
+        "npi_open_btn": "NPI のリリースページを開く",
+        "npi_close_btn": "閉じる",
+        # Log messages (user-facing)
+        "log_selected_file": "選択したファイル: {p}",
+        "log_removing_ro": "読み取り専用保護を解除しています...",
+        "log_can_add_games": "これで NVIDIA App でゲームを追加・更新できます",
+        "log_setting_ro": "読み取り専用保護を設定しています...",
+        "log_protected": "ファイルは NVIDIA App の更新から保護されました",
+        "log_op_cancelled": "操作はユーザーによってキャンセルされました",
+        "log_starting_process": "ファイルの処理を開始しています...",
+        "log_revert_cancelled": "復元はユーザーによってキャンセルされました",
+        "log_starting_revert": "復元処理を開始しています...",
     },
 }
 
@@ -1051,7 +1204,7 @@ class DLSSOverrideApp(QtWidgets.QMainWindow):
 
     def __init__(self):
         super().__init__()
-        self.current_lang = "PT"
+        self.current_lang = "JA"
         self.resize(1180, 760)
         icon_path = resource_path("itg.ico")
         if os.path.exists(icon_path):
@@ -1096,8 +1249,14 @@ class DLSSOverrideApp(QtWidgets.QMainWindow):
         self.en_button.setMinimumHeight(28)
         self.en_button.setObjectName("flagButton")
         self.en_button.clicked.connect(lambda: self.set_language("EN"))
+        self.ja_button = QtWidgets.QPushButton("🇯🇵  JA")
+        self.ja_button.setMaximumWidth(70)
+        self.ja_button.setMinimumHeight(28)
+        self.ja_button.setObjectName("flagButton")
+        self.ja_button.clicked.connect(lambda: self.set_language("JA"))
         lang_row.addWidget(self.pt_button)
         lang_row.addWidget(self.en_button)
+        lang_row.addWidget(self.ja_button)
         root.addLayout(lang_row)
 
         # Numbered "how to use" guide strip — states the happy-path sequence
@@ -1344,6 +1503,7 @@ class DLSSOverrideApp(QtWidgets.QMainWindow):
         # Flags
         self.pt_button.setToolTip(self._t("tip_pt_btn"))
         self.en_button.setToolTip(self._t("tip_en_btn"))
+        self.ja_button.setToolTip(self._t("tip_ja_btn"))
         # Path row
         self.path_edit.setToolTip(self._t("tip_path"))
         self.browse_button.setText(self._t("browse"))

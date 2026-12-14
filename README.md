@@ -4,11 +4,11 @@
 
 # DLSS Override+
 
-**Unlock DLSS 4 / Multi-Frame Generation / Transformer in *every* game with one click.**
+**ワンクリックで全てのゲームに DLSS 4 / マルチフレーム生成 / Transformer を有効化**
 
-A modernized fork of [DLSS Override For All Games](https://github.com/kaanaldemir/dlss-override-for-all-games),
-rebuilt for the NVIDIA App 11.0.7+ era with full DLSS 4.5 support, fingerprint.db patching,
-multi-language UI, and a bunch of safety nets.
+本プロジェクトは [DLSS Override For All Games](https://github.com/kaanaldemir/dlss-override-for-all-games) の近代化フォークです。
+NVIDIA App 11.0.7+ 世代に合わせて再構築し、DLSS 4.5 対応、`fingerprint.db` のパッチ適用、
+多言語 UI、各種セーフガードを追加しています。
 
 [![Release](https://img.shields.io/github/v/release/innerthoughtgames/dlss-override-plus?style=flat-square&color=4dabff)](https://github.com/innerthoughtgames/dlss-override-plus/releases)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
@@ -16,12 +16,12 @@ multi-language UI, and a bunch of safety nets.
 [![NVIDIA App](https://img.shields.io/badge/NVIDIA%20App-11.0.7%2B-76b900?style=flat-square)](https://www.nvidia.com/en-us/software/nvidia-app/)
 [![Donate](https://img.shields.io/badge/donate-PIX%20%E2%80%A2%20Crypto%20%E2%80%A2%20PayPal-ffb86c?style=flat-square)](#-support-the-project)
 
-[**⬇️ Download Latest**](https://github.com/innerthoughtgames/dlss-override-plus/releases/latest) •
-[Quick Start](#-quick-start) •
-[Features](#-features) •
-[Star Citizen Tips](#-star-citizen--dlss-45-tuning) •
+[**⬇️ 最新リリース**](https://github.com/innerthoughtgames/dlss-override-plus/releases/latest) •
+[クイックスタート](#-quick-start) •
+[機能](#-features) •
+[Star Citizen 向けチューニング](#-star-citizen--dlss-45-tuning) •
 [FAQ](#-faq) •
-[Support](#-support-the-project)
+[サポート](#-support-the-project)
 
 <img src="screenshot_app.png" alt="DLSS Override+ v2.7.5" width="900">
 
@@ -29,83 +29,85 @@ multi-language UI, and a bunch of safety nets.
 
 ---
 
-## ✨ Features
+## ✨ 機能
 
-- 🧭 **Guided 3-step flow** *(new in v2.7.5)* — A numbered "how to use" strip plus three big numbered buttons — green **1. Process File**, orange **2. Restart NVIDIA Services**, teal **3. Smooth Motion (SC)** — make the happy path obvious. The 8 technical keys and 5 extra options are tucked into collapsible *advanced* sections, hidden by default — beginners never see clutter, power users are one click away. Every button has a hover tooltip explaining what it does.
-- 🇧🇷 / 🇺🇸 **Bilingual UI** — Portuguese and English, switchable at runtime via flag buttons
-- ⚡ **DLSS 4 / DLSS 4.5 ready** — Unlocks Multi-Frame Generation (2x/3x/4x/6x), Transformer model, Ray Reconstruction
-- 🔒 **Patches both files** — `ApplicationStorage.json` *and* `fingerprint.db` (so new games stay unlocked too)
-- 🛡️ **Safe by default** — Hash-tracked backups, preview mode, read-only protection toggle, full revert; closing the app never reboots your PC
-- 📊 **System probe** — Auto-detects NVIDIA App version + GPU family, warns about hardware-locked features
-- 🎯 **Smart defaults** — Auto-fills Streamline SDK version from your existing JSON, no guessing
-- 🔧 **NPI reference panel** — Documented driver-side hex IDs for users who want hardcore control
-- 🎮 **Visual setup guide for Star Citizen Smooth Motion** *(reworked in v2.6.4)* — Opens RTSS and walks you through the 2 clicks needed (add `StarCitizen.exe` profile + enable Microsoft Detours API hooking) with annotated screenshots in a built-in popup. Zero registry/file writes by our app — RTSS does it, so no AV false-positives. *(v2.7.5)* After you process the file, closing the app shows a friendly reminder to enable Smooth Motion (the most-forgotten, highest-impact step), with a one-click shortcut to the guide.
-- 📖 **Embedded HTML tutorial** — Click 📖 Tutorial to open the full bilingual guide in your browser; no external files needed
-- ☕ **Bundled donation widget** — Inline PIX QR + crypto + PayPal buttons (no obnoxious popups)
+- 🧭 **ガイド付き 3 ステップフロー** *(v2.7.5 で導入)* — 大きな 3 つのボタン（緑: `1. ファイルを処理`、オレンジ: `2. NVIDIA サービスを再起動`、青緑: `3. Smooth Motion (SC)`）で基本操作を分かりやすくガイドします。高度なオプションや技術的なフラグは折りたたみセクションに収納し、初心者はシンプル、上級者は詳細を利用できます。各ボタンにはツールチップを表示します。
+- 🇧🇷 / 🇺🇸 **多言語 UI** — ポルトガル語 / 英語 に対応（さらに日本語ドキュメントを同梱）
+- ⚡ **DLSS 4 / DLSS 4.5 対応** — マルチフレーム生成（2x/3x/4x/6x）、Transformer モデル、Ray Reconstruction を有効化
+- 🔒 **両ファイルをパッチ** — `ApplicationStorage.json` と `fingerprint.db` の両方を更新し、新規に検出されるゲームでも設定が有効な状態を維持します
+- 🛡️ **デフォルトで安全設計** — ハッシュ管理のバックアップ、プレビュー機能、読み取り専用トグル、完全な復元機能を提供します。アプリ終了で PC が再起動するような操作は行いません。
+- 📊 **システムプローブ** — NVIDIA App のバージョンや GPU ファミリを自動検出し、ハードウェア制限のある機能を警告します
+- 🎯 **スマートデフォルト** — 既存の JSON から Streamline SDK バージョンを自動入力します
+- 🔧 **NPI 参照パネル** — ドライバ側の hex ID（nvidiaProfileInspector 用）を表示します
+- 🎮 **Star Citizen 用の Visual ガイド** *(v2.6.4 で改善)* — RTSS を開いて `StarCitizen.exe` プロファイル追加と Microsoft Detours API hooking の有効化を画像付きで案内します。アプリ自体はレジストリやファイルを直接書き換えないため AV の誤検出を誘発しにくい構成です。（v2.7.5）
+- 📖 **組み込み HTML チュートリアル** — アプリから完全なチュートリアル HTML を開けます（外部ファイル不要）
+- ☕ **寄付ウィジェット同梱** — PIX / クリプト / PayPal の QR とコピー操作を搭載
 
-## 🚀 Quick Start
+---
+
+## 🚀 クイックスタート
 
 ```
-1. Download dlss_override_plus_v2.7.5.exe from Releases
-2. Double-click to open
-3. Click "Process File"  →  Click "Restart NVIDIA Services"
+1. Releases から dlss_override_plus_v2.7.5.exe をダウンロード
+2. ダブルクリックで起動
+3. 「ファイルを処理」をクリック → 「NVIDIA サービスを再起動」をクリック
 ```
 
-That's it. All your DLSS-capable games now have every override toggle unlocked in NVIDIA App.
+これで、DLSS 対応のゲームに対するオーバーライドが全て有効になります。
 
-## 📋 What it unlocks
+## 📋 このツールが有効にする項目
 
-Per-game flags flipped in `%LOCALAPPDATA%\NVIDIA Corporation\NVIDIA app\NvBackend\ApplicationStorage.json`:
+ユーザー毎に `%LOCALAPPDATA%\NVIDIA Corporation\NVIDIA app\NvBackend\ApplicationStorage.json` に書き込まれるフラグ（例）:
 
-| Key | Effect | Hardware needed |
+| Key | 効果 | 必要ハードウェア |
 |---|---|---|
-| `Disable_FG_Override` → `false` | DLSS Frame Generation override | RTX 40 / 50 |
-| `Disable_RR_Override` → `false` | DLSS Ray Reconstruction override | All RTX |
-| `Disable_SR_Override` → `false` | DLSS Super Resolution override | All RTX |
-| `Disable_RR_Model_Override` → `false` | RR model selection (Transformer) | All RTX |
-| `Disable_SR_Model_Override` → `false` | SR model (Preset J / K / Transformer) | All RTX |
-| `DLSS_Override_No_OPS` → `false` | Allow override without cloud OPS profile | — |
-| `IsMultiGPUInferenceAllowed` → `true` | **Multi-Frame Generation 3x / 4x / 6x** | RTX 50 |
-| `PinnedSLVersion` (optional) | Updates Streamline SDK pin per game | — |
+| `Disable_FG_Override` → `false` | DLSS Frame Generation（フレーム生成）オーバーライドを有効化 | RTX 40 / 50 |
+| `Disable_RR_Override` → `false` | DLSS Ray Reconstruction（レイ再構成）オーバーライドを有効化 | 全 RTX |
+| `Disable_SR_Override` → `false` | DLSS Super Resolution（スーパー解像度）オーバーライドを有効化 | 全 RTX |
+| `Disable_RR_Model_Override` → `false` | RR モデル選択（Transformer）を有効化 | 全 RTX |
+| `Disable_SR_Model_Override` → `false` | SR モデル（Preset J / K / Transformer）を有効化 | 全 RTX |
+| `DLSS_Override_No_OPS` → `false` | クラウド OPS プロファイルなしでのオーバーライドを許可 | — |
+| `IsMultiGPUInferenceAllowed` → `true` | マルチフレーム生成 3x / 4x / 6x を許可（RTX 50 必要） | RTX 50 |
+| `PinnedSLVersion` (任意) | ゲーム毎の Streamline SDK のピンを更新 | — |
 
-Plus the same flags mirrored in `fingerprint.db` (the cloud-seed XML template).
-Without that mirror, NVIDIA App would re-apply defaults on every newly fingerprinted game.
+上記と同じフラグを `fingerprint.db`（クラウドシードの XML テンプレート）にも反映します。これを行わないと、NVIDIA App が新しく検出したゲームに対してデフォルトを再適用してしまいます。
 
-## 🖼️ Screenshots
+## 🖼️ スクリーンショット
 
 <details>
-<summary><b>Click to expand</b> — Portuguese UI / English UI</summary>
+<summary><b>展開する</b> — ポルトガル語 UI / 英語 UI</summary>
 
 <img src="screenshot_app.png" alt="DLSS Override+ v2.7.5 main window" width="900">
 
-Flag toggle buttons at the top right switch the entire UI — labels, tooltips, status bar, and log messages — instantly.
-The donation sidebar (right) shows an embedded PIX QR code and one-click copy buttons for PIX, crypto, and PayPal.
+画面右上のフラグボタンで UI 全体（ラベル、ツールチップ、ステータス、ログメッセージ）を切り替えられます。
+寄付サイドバーは PIX の QR とワンクリックでコピーできるボタンを表示します。
 
 </details>
 
-## 🎮 Star Citizen — DLSS 4.5 Tuning
+## 🎮 Star Citizen — DLSS 4.5 チューニング
 
-The current meta for Star Citizen, based on deep community testing (Reddit / Spectrum):
+コミュニティによるテスト結果を基にした推奨設定：
 
-### With DLSS 4.5 DLLs (latest)
+### DLSS 4.5 DLL（最新）を使う場合
 
-| Scenario | Preset | When to use |
+| シナリオ | プリセット | 推奨用途 |
 |---|---|---|
-| **DLAA (max native quality)** | **K** | RTX 4080 / 4090 — perfect anti-aliasing, pushes load to GPU to avoid the CPU bottleneck |
-| **DLSS Quality / Balanced** | **K** | Best image quality — Preset K (DLSS 4.0 Transformer) is NVIDIA's default/best for Quality and Balanced |
-| **DLSS Performance** | **M** | When you need FPS — 2nd-gen Transformer tuned for Performance mode; fixes ship-shimmering in distant objects |
-| **DLSS Ultra Performance** | **L** | Max FPS (e.g. 4K) — 2nd-gen Transformer tuned for Ultra Performance; the big-FPS pick on RTX 40/50 |
+| **DLAA（最高品質）** | **K** | RTX 4080 / 4090 向け。アンチエイリアス重視で GPU に負荷を振る設定。
+| **DLSS Quality / Balanced** | **K** | 画質重視 — Preset K（DLSS 4.0 Transformer）が品質・バランスに最適。
+| **DLSS Performance** | **M** | FPS 重視。Performance 向けに調整された 2nd-gen Transformer。遠景のチラつきを抑える効果あり。
+| **DLSS Ultra Performance** | **L** | 最大 FPS（例: 4K）向け。RTX 40/50 での高 FPS 選択肢。
 
-> 🔴 **Worth testing — Preset L vs M (DLSS 4.5):** these two new presets have **less shimmering and ghosting** than the older ones. Test **L vs M** on your rig to see which gives more FPS. Right now we're getting good results with **DLSS Quality + Preset L** — but **test M too** and keep whichever looks/runs best. *(The table above is NVIDIA's official default mapping; in practice, experiment.)*
+> 🔴 **テスト推奨 — Preset L と M の比較（DLSS 4.5）:**
+> 新しいプリセットは旧プリセットよりもゴースティングやチラつきが少ない傾向があります。お使いの環境で **L と M を比較** し、見た目と性能で最適な方を選んでください。
 
-### With older DLSS 3.7 / 3.8 DLLs
+### 古い DLSS 3.7 / 3.8 DLL を使う場合
 
-| Scenario | Preset | Note |
+| シナリオ | プリセット | 備考 |
 |---|---|---|
-| Upscaling | **E** | Old gold standard — best motion clarity, controls ghosting |
-| DLAA | **C** | Lowest absolute ghosting |
+| Upscaling | **E** | 古典的な選択 — モーションの明瞭さとゴーストの抑制に優れる。
+| DLAA | **C** | ゴーストが最も少ない設定。
 
-### `dlsstweaks.ini`
+### `dlsstweaks.ini`（例）
 
 ```ini
 [DLSS]
@@ -114,164 +116,150 @@ OverrideAutoMultiple = true
 OverrideAppId = true
 
 [DLSSPresets]
-DLAA = K            ; on v3.7 use C
-Quality = K         ; on v3.7 use E
+DLAA = K            ; v3.7 の場合は C を使う
+Quality = K         ; v3.7 の場合は E を使う
 Balanced = K
-Performance = M     ; Preset M is tuned for Performance mode
-UltraPerformance = L ; Preset L is tuned for 4K Ultra Performance
+Performance = M     ; Performance 向けに調整された M
+UltraPerformance = L ; 4K 向けの L
 ```
 
-### In-game settings
+### ゲーム内設定
 
-- **Upscale Tech**: Transformer (not "Legacy")
-- **Smooth Motion**: ON (requires Windows HAGS enabled)
-- **V-Sync**: OFF — let monitor G-Sync handle it (reports of +30 FPS just from this change)
+- **Upscale Tech**: Transformer（"Legacy" は使用しない）
+- **Smooth Motion**: ON（Windows の HAGS が有効であること）
+- **V-Sync**: OFF — G-Sync に任せる（設定変更だけで +30 FPS 程度の改善が報告されています）
 
 ## ❓ FAQ
 
 <details>
-<summary><b>Is it safe? Will I get banned?</b></summary>
+<summary><b>安全ですか？アカウント停止されますか？</b></summary>
 
-No. The tool only edits NVIDIA App's own config files on your local machine. It does not touch
-game files, does not inject into any process, and is invisible to anti-cheat. The flags you flip
-are the same ones NVIDIA App's UI flips — just on every game at once instead of one by one.
+いいえ。本ツールはローカル PC 上の NVIDIA App 設定ファイルのみを編集します。ゲームファイルの改変やプロセスへの注入は行わず、一般的なアンチチートには検出されません。GUI から切り替えられるのと同じフラグを一括で変更するツールです。
 
 </details>
 
 <details>
-<summary><b>Does it work with any GPU?</b></summary>
+<summary><b>どの GPU でも使えますか？</b></summary>
 
-Works on any RTX 20/30/40/50 card. Some features are hardware-locked at the driver level
-regardless of what the JSON flags say:
+RTX 20/30/40/50 のいずれでも動作しますが、一部の機能はハードウェアで制限されています：
 
-- **MFG 3x/4x/6x** — RTX 50 only
-- **DLSS-FG 2x** — RTX 40 and 50
-- **Super Resolution + Ray Reconstruction** — all RTX cards
-- **DLSS 4.5 Presets M / L (FP8 Transformer)** — RTX 40/50 only; on RTX 20/30 stay on Preset K (no FP8 hardware)
+- **MFG 3x/4x/6x** — RTX 50 が必要
+- **DLSS-FG 2x** — RTX 40 / 50 が必要
+- **Super Resolution + Ray Reconstruction** — 全 RTX で動作
+- **DLSS 4.5 の Preset M / L（FP8 Transformer）** — RTX 40/50 のみ対応
 
-The tool sets the flags anyway. The runtime caps to what your hardware supports.
-
-</details>
-
-<details>
-<summary><b>Do I need to run it on every boot?</b></summary>
-
-No. Run it once, it sticks. Only re-run when:
-- You install a new game (NVIDIA App can't fingerprint it while the file is read-only)
-- NVIDIA App updated and your changes were reset (the tool detects this via SHA-256)
+ツールはそれらのフラグを設定しますが、実行時はハードウェア側の制限で有効/無効が決まります。
 
 </details>
 
 <details>
-<summary><b>I installed a new game — what now?</b></summary>
+<summary><b>毎回起動時に実行する必要がありますか？</b></summary>
 
-1. Open DLSS Override+
-2. Click **Make Writable**
-3. Open NVIDIA App, let it detect the new game
-4. Back in DLSS Override+, click **Process File**
-5. Click **Restart NVIDIA Services**
+いいえ。一度実行すれば設定は保持されます。再実行が必要なのは：
+- 新しいゲームをインストールしたとき（NVIDIA App の検出が必要）
+- NVIDIA App が更新され、設定がリセットされたとき（ツールは SHA-256 で変化を検知します）
 
 </details>
 
 <details>
-<summary><b>Antivirus flagged the .exe — is it safe?</b></summary>
+<summary><b>新しいゲームをインストールした場合は？</b></summary>
 
-**Yes, it's safe.** The flag is a false positive common to PyInstaller-bundled Python programs.
-What it actually does is described above (and in the open source code in this repo).
-
-**Why does this happen?**
-
-1. **PyInstaller bootloader** — malware authors often use PyInstaller too, so antivirus vendors
-   train their classifiers to be suspicious of any PyInstaller binary.
-2. **No code signing certificate** — buying one costs $80-500/year. For an open-source tool
-   with donations as the only revenue, that's not currently viable. Until a cert is purchased,
-   Windows will show "Unknown publisher".
-3. **SmartScreen reputation** — Windows trusts binaries with download history. A brand new
-   release has zero reputation, so SmartScreen blocks it as "unrecognized".
-
-**What you can do:**
-
-- **Verify on VirusTotal** before running — upload the `.exe` and check the scan results
-  yourself at https://www.virustotal.com/. The source code is also in this repo for anyone
-  to audit.
-- **Run from source** — clone the repo and run `python dlss_override_plus_v2.7.5.py` (requires
-  Python 3.10+ and `pip install PyQt6`). This skips PyInstaller entirely.
-- **Build your own .exe** — instructions below in the "Building from source" section.
-- **Add an exception** in Windows Defender if you trust the scan.
+1. DLSS Override+ を開く
+2. **Make Writable** をクリック
+3. NVIDIA App を開き、新しいゲームを検出させる
+4. DLSS Override+ に戻り **Process File** をクリック
+5. **Restart NVIDIA Services** をクリック
 
 </details>
 
 <details>
-<summary><b>What about driver-side overrides (Preset K, MFG multiplier)?</b></summary>
+<summary><b>実行ファイルがアンチウイルスに検出された — 安全ですか？</b></summary>
 
-Those live in the driver profile database, not in `ApplicationStorage.json`. Use
-[nvidiaProfileInspector](https://github.com/Orbmu2k/nvidiaProfileInspector) with these IDs:
+**はい、安全です。** PyInstaller でバンドルした Python 実行ファイルは、誤検出（false positive）を受けることがあります。これは本ツールが悪意ある動作をするわけではなく、配布形式に起因する振る舞いです。
 
-| Hex ID | Setting | Values |
+**理由の例:**
+
+1. **PyInstaller ブートローダ** — マルウェア作成者も PyInstaller を使うため、検出器が疑いを持つことがあります。
+2. **コード署名がない** — 署名証明書は有料で、オープンソースプロジェクトでは未取得の場合が多いです。
+3. **SmartScreen の評価** — 新しいビルドはダウンロード実績がないため SmartScreen が警告を出す場合があります。
+
+**対処法:**
+
+- **VirusTotal** でスキャン結果を確認する
+- ソースから実行する: `python dlss_override_plus_v2.7.5.py`（Python 3.10+、`pip install PyQt6` が必要）
+- 自分でビルドする（下記の手順参照）
+- Windows Defender の例外に追加する（信頼する場合）
+
+</details>
+
+<details>
+<summary><b>ドライバ側のオーバーライド（Preset K、MFG multiplier）はどうする？</b></summary>
+
+それらは `ApplicationStorage.json` ではなくドライバプロファイルデータベースに保存されます。nvidiaProfileInspector を使い、以下の hex ID を参照してください：
+
+| Hex ID | 設定 | 値 |
 |---|---|---|
-| `0x104D6667` | DLSS-MFG Fixed Frame Generation Count | 0=N/A, 1=2x, 2=3x, 3=4x, 4=5x, 5=6x |
-| `0x10562D0F` | DLSS-MFG Dynamic Frame Generation Count | 0=N/A, 2=Up to 2x, 3=3x, ..., 6=6x |
-| `0x10E41DF3` | DLSS-SR Forced Preset Letter | 5=E, 6=F, 0xA=J, 0x00FFFFFF=K (DLSS 4) |
-| `0x10E41DF4` | DLSS-SR Force all levels to DLAA | 0=Off, 1=On |
-| `0x10E41DF7` | DLSS-RR Forced Render Preset | preset selector |
+| `0x104D6667` | DLSS-MFG 固定フレーム生成数 | 0=N/A, 1=2x, 2=3x, 3=4x, 4=5x, 5=6x |
+| `0x10562D0F` | DLSS-MFG 動的フレーム生成上限 | 0=N/A, 2=最大 2x, 3=3x, ..., 6=6x |
+| `0x10E41DF3` | DLSS-SR 強制プリセット文字 | 5=E, 6=F, 0xA=J, 0x00FFFFFF=K (DLSS 4) |
+| `0x10E41DF4` | DLSS-SR 全レベルを DLAA に強制 | 0=Off, 1=On |
+| `0x10E41DF7` | DLSS-RR 強制レンダープリセット | プリセットセレクタ |
 
-The in-app **"Driver-side overrides (NPI)"** button shows the full table.
+アプリ内の **Driver-side overrides (NPI)** ボタンで表を確認できます。
 
 </details>
 
-## 🛠️ Building from source
+## 🛠️ ソースからビルドする
 
 ```bash
 git clone https://github.com/innerthoughtgames/dlss-override-plus.git
 cd dlss-override-plus
 pip install PyQt6 pyinstaller
 
-# Run directly
+# 直接実行
 python dlss_override_plus_v2.7.5.py
 
-# Or build a .exe
+# または .exe をビルド
 python -m PyInstaller --clean --noconfirm DLSS_Override_Editor.spec
-# Output: dist/dlss_override_plus_v2.7.5.exe
+# 出力先: dist/dlss_override_plus_v2.7.5.exe
 ```
 
-## 🏗️ How it works
+## 🏗️ 仕組み（簡単）
 
-NVIDIA App stores its per-game DLSS state in two synchronized files:
+NVIDIA App はゲーム毎の DLSS 状態を二つの同期されたファイルで管理しています：
 
-1. **`ApplicationStorage.json`** — Live state, one entry per detected game. Driver reads this to decide which override toggles to show in the UI.
-2. **`fingerprint.db`** — XML cloud-seed template. NVIDIA App uses this to populate a game's initial state when it's fingerprinted for the first time.
+1. **`ApplicationStorage.json`** — ライブ状態。検出済みゲームごとのエントリを保持し、ドライバ側の UI がこれを参照します。
+2. **`fingerprint.db`** — クラウドシードの XML テンプレート。NVIDIA App がゲームを初めて検出したときの初期状態を生成するために使われます。
 
-This tool patches **both** so that:
-- Existing games immediately get the override toggles
-- New games auto-detected later also start with overrides enabled
+本ツールは両方をパッチして：
+- 既存のゲームは即座にオーバーライド有効化
+- 新しく検出されるゲームもオーバーライド済みで開始
 
-It then optionally locks `ApplicationStorage.json` as read-only to prevent NVIDIA App from
-silently reverting your changes when it syncs with NVIDIA's cloud profile DB.
+その後、`ApplicationStorage.json` を読み取り専用にロックして NVIDIA App がクラウドからの同期で変更を上書きするのを防ぐオプションを提供します。
 
-## 📂 Project structure
+## 📂 プロジェクト構成
 
 ```
 .
-├── dlss_override_plus_v2.7.5.py # Main app (PyQt6)
-├── DLSS_Override_Editor.spec    # PyInstaller build config
-├── COMO_USAR.html               # End-user guide (bilingual PT/EN)
-├── README.md                    # This file
+├── dlss_override_plus_v2.7.5.py # メインアプリ (PyQt6)
+├── DLSS_Override_Editor.spec    # PyInstaller ビルド設定
+├── COMO_USAR.html               # エンドユーザ向けチュートリアル（多言語）
+├── README.md                    # このファイル（日本語）
 ├── LICENSE                      # MIT
-├── itg.ico / itg.png            # App icons
-├── screenshot_app.png           # Main UI screenshot
-├── qr_bep20.png                 # Donation QR — BSC/BEP20
-├── qr_pix.png                   # Donation QR — Brazilian PIX
-└── qr_paypal.png                # Donation QR — PayPal
+├── itg.ico / itg.png            # アイコン
+├── screenshot_app.png           # メイン UI のスクリーンショット
+├── qr_bep20.png                 # 寄付用 QR — BSC/BEP20
+├── qr_pix.png                   # 寄付用 QR — PIX
+└── qr_paypal.png                 # 寄付用 QR — PayPal
 ```
 
-## ☕ Support the project
+## ☕ サポート
 
-This program is free and will stay free. If it helped and you want to support continued
-development, any amount is appreciated.
+このソフトウェアはフリーで提供されます。継続的な開発を支援したい場合は任意の寄付を歓迎します。
 
-### 💎 Crypto — BNB Smart Chain (BEP20)
+### 💎 暗号通貨 — BNB Smart Chain (BEP20)
 
-Same wallet for USDT, USDC, BTCB/WBTC, BUSD, or any BEP20 token:
+下記アドレスに BEP20 トークン（USDT/USDC/BUSD 等）で送金できます：
 
 ```
 0x724ec14cbfabdf7bb07653bd73298ca1a4730ffb
@@ -279,13 +267,11 @@ Same wallet for USDT, USDC, BTCB/WBTC, BUSD, or any BEP20 token:
 
 <img src="qr_bep20.png" alt="BEP20 QR" width="140">
 
-> ⚠️ **Warning:** Only accepts the **BSC / BEP20** network. Do not send native Bitcoin
-> (addresses starting with `bc1`, `1`, or `3`) — funds will be lost. Use BTCB (Bitcoin wrapped
-> on BSC) instead.
+> ⚠️ **注意:** BSC / BEP20 ネットワークのみ受け付けます。通常のビットコイン（`bc1`, `1`, `3` で始まるアドレス）を送ると資金は失われます。BTC を送る場合は BTCB（BSC 上のラップド BTC）を使ってください。
 
-### 🇧🇷 PIX (Brazil — instant, no fees)
+### 🇧🇷 PIX（ブラジル国内、即時・手数料なし）
 
-Random key:
+キー:
 
 ```
 8cd6bf4a-6288-4535-a5fd-78dce11e3568
@@ -293,24 +279,23 @@ Random key:
 
 <img src="qr_pix.png" alt="PIX QR" width="140">
 
-### 💸 PayPal (international, credit card)
+### 💸 PayPal（国際、クレカ対応）
 
 [![Donate via PayPal](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/donate/?business=47E2WRE9G99U2&currency_code=BRL)
 
 <img src="qr_paypal.png" alt="PayPal QR" width="140">
 
-## 🙏 Credits
+## 🙏 クレジット
 
-- **[Kaan Aldemir](https://github.com/kaanaldemir)** — original [DLSS Override For All Games](https://github.com/kaanaldemir/dlss-override-for-all-games) that this fork is built on
-- **[JPersson77](https://gist.github.com/JPersson77/91a5c53af55104a2bfc5c9be32118203)** — the PowerShell prior art that documented the `fingerprint.db` mirror trick
-- **[Orbmu2k](https://github.com/Orbmu2k/nvidiaProfileInspector)** — nvidiaProfileInspector + the driver-side hex IDs documented in our NPI panel
-- **[emoose](https://github.com/emoose/DLSSTweaks)** — DLSSTweaks, the DLL-injection layer that pairs nicely with this JSON-side tool
-- **NVIDIA** — for shipping a UI that defaults to "off" and giving us a reason to exist
+- **[Kaan Aldemir](https://github.com/kaanaldemir)** — 元プロジェクト [DLSS Override For All Games]
+- **[JPersson77](https://gist.github.com/JPersson77/91a5c53af55104a2bfc5c9be32118203)** — `fingerprint.db` ミラーリングの PowerShell 先行事例
+- **[Orbmu2k](https://github.com/Orbmu2k/nvidiaProfileInspector)** — nvidiaProfileInspector とドライバ側 hex ID の情報源
+- **[emoose](https://github.com/emoose/DLSSTweaks)** — DLSSTweaks（DLL 側の調整レイヤー）
+- **NVIDIA** — UI の実装（デフォルトを off にしている点など）に感謝
 
-## 📄 License
+## 📄 ライセンス
 
-[MIT](LICENSE) — see file for full text. Original copyright belongs to Kaan Aldemir;
-modifications and additions © 2026 Inner Thought Games.
+[MIT](LICENSE) — ライセンス全文は `LICENSE` を参照してください。元著作権は Kaan Aldemir、修正と追加は © 2026 Inner Thought Games に帰属します。
 
 ---
 
